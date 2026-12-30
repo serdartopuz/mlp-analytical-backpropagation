@@ -1,0 +1,63 @@
+NumPy: 2.3.5
+Hazır: CPU üzerinde çalışır; autograd kullanılmaz.
+Katman 1: W = (2, 2), b = (2, 1)
+Net girdi Z: [0.3 0.2]
+Aktivasyon A: [0.574443 0.549834] 
+
+Katman 2: W = (1, 2), b = (1, 1)
+Net girdi Z: [0.167288]
+Aktivasyon A: [0.541725] 
+
+Hedef: 1.0
+Tahmin: 0.54172465
+Kayıp: 0.10500815
+Katman 1 Jakobiyeni: (2, 2), transpozu: (2, 2)
+[[ 0.048892 -0.073337]
+ [ 0.099007  0.024752]] 
+
+Katman 2 Jakobiyeni: (1, 2), transpozu: (2, 1)
+[[ 0.12413  -0.099304]] 
+
+Katman 2 delta: [-0.113771]
+Ağırlık gradyanı dW:
+ [[-0.065355 -0.062555]]
+Bias gradyanı db: [-0.113771] 
+
+Katman 1 delta: [-0.013906  0.011264]
+Ağırlık gradyanı dW:
+ [[-0.013906  0.      ]
+ [ 0.011264  0.      ]]
+Bias gradyanı db: [-0.013906  0.011264] 
+
+Önceki tahmin: 0.54172465
+Yeni tahmin:   0.56536857
+Önceki kayıp: 0.10500815
+Yeni kayıp:   0.09445224
+Sütunlar: örnek 1 (1,0) | örnek 2 (1,1)
+Katman 2: delta boyutu (1, 2)
+[[-0.113771  0.132027]] 
+
+Katman 1: delta boyutu (2, 2)
+[[-0.013906  0.016503]
+ [ 0.011264 -0.01291 ]] 
+
+Gizli katmanın ağırlık gradyanı, örnek ortalaması:
+[[ 0.001299  0.008252]
+ [-0.000823 -0.006455]]
+ReLU gizli net girdilerinin sıfıra minimum uzaklığı: 0.002104863291301884
+Aktivasyon       Maks. mutlak fark        Bağıl fark
+sigmoid                  1.384e-12         1.995e-10
+tanh                     1.357e-12         6.337e-11
+relu                     1.845e-12         4.125e-11
+gelu                     1.799e-12         6.927e-11
+Girdi  Hedef  Tahmin    Sınıf
+(np.int64(0), np.int64(0))    0    0.029655    0
+(np.int64(0), np.int64(1))    1    0.974030    1
+(np.int64(1), np.int64(0))    1    0.974058    1
+(np.int64(1), np.int64(1))    0    0.027134    0
+Son kayıp: 0.000370392
+Eğitim doğruluğu: %100
+He / ReLU 2 1.3307803212119174 19
+He / ReLU 4 2.590289827649465 20
+He / ReLU 8 10.824399196099892 20
+He / ReLU 12 44.36336530466408 20

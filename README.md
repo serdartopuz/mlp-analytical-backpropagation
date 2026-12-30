@@ -51,3 +51,39 @@ Betik aynı adlı çıktıları yeniler. Deneyleri aynı ortamda tekrarlamak iç
 results/pairs.pdf (Şekil 3) 12 gizli katmanlı ağların her tohumdaki oranlarını gösterir. results/scale_check.csv dosyasında 4 derinlik × 20 tohum için fixed_ratio sütunu ortak ReLU ağının çıktı hatası korunurken hesaplanan oranı, actual_ratio sütunu ise iki ağın kendi çıktı hatalarını kullanan oranı verir. İlk kontrol yapaydır. Ana deneyin 240 koşuluna dahil edilmez.
 
 Etkin ortamda python verify.py komutu ana deneyi yeniden çalıştırır. Ayrıca (13) için skaler ileri geçişle bileşik Jakobiyeni ve dört aktivasyonun 1e-4, 1e-5, 1e-6 adımlarındaki türevlerini sınar. Denetim sırasında Python optimizasyon bayrağı kullanmayın. Referans çıktı verify_log.txt içindedir.
+
+## Yeniden Üretilebilirlik ve Sayısal Hassasiyet
+
+Referans deneyler Linux işletim sisteminde Python 3.12.16
+kullanılarak gerçekleştirilmiştir. Deneylerde kullanılan
+rastgelelik tohumları ve temel kütüphane sürümleri
+sabitlenmiştir.
+
+Çalışmanın farklı ortamlarda yeniden üretilebilirliğini
+değerlendirmek amacıyla Windows işletim sisteminde Python 3.14
+kullanılarak ek doğrulama deneyleri gerçekleştirilmiştir.
+
+Her iki çalışma ortamında da deneylerin aynı koşullar altında
+tekrar çalıştırılması sonucunda üretilen 10 çıktı dosyasının
+tamamının kendi ortamı içerisinde bayt düzeyinde birebir aynı
+olduğu dosya özetleri (SHA-256) karşılaştırılarak doğrulanmıştır.
+
+Farklı çalışma ortamları arasında gerçekleştirilen sayısal
+karşılaştırmalarda XOR eğitim kayıpları, katman bazlı gradyan
+normları ve ağırlık başlatma yöntemlerine ilişkin deney
+sonuçlarının sayısal olarak uyumlu olduğu gözlenmiştir.
+
+Merkezi sonlu fark yöntemiyle gerçekleştirilen gradyan
+kontrollerinde ortamlar arasında küçük sayısal farklılıklar
+gözlenmekle birlikte, her iki ortamda da dört aktivasyon
+fonksiyonunun tamamı için hesaplanan bağıl hatalar belirlenen
+1e-7 kabul eşiğinin altında kalmıştır.
+
+Farklı işletim sistemleri, işlemci mimarileri ve yazılım
+ortamlarında kayan noktalı aritmetik işlemlerinden kaynaklanan
+küçük sayısal farklılıklar oluşabilir. Bu farklılıkların
+çalışmada raporlanan temel deneysel bulguları ve çıkarımları
+değiştirmediği gözlenmiştir.
+
+Depoda yer alan sonuç dosyaları, akademik bildiride esas alınan
+Linux tabanlı referans deney ortamına aittir.
